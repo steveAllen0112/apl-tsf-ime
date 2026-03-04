@@ -1,0 +1,43 @@
+#pragma once
+
+#include <windows.h>
+#include <msctf.h>
+
+// {7B3E2F41-A84C-4C6D-9E5B-8F1D3A2C4B5E}
+EXTERN_C const GUID CLSID_AplTextService;
+
+// {8C4F3A52-B95D-5D7E-AF6C-9A2E4B3D5C6F}
+EXTERN_C const GUID GUID_AplProfile;
+
+// Modern TSF capability categories (not in MinGW headers)
+// {49D2F9CE-1F5E-11D7-A6D3-00065B84435C}
+EXTERN_C const GUID GUID_TFCAT_TIPCAP_SECUREMODE;
+// {49D2F9CF-1F5E-11D7-A6D3-00065B84435C}
+EXTERN_C const GUID GUID_TFCAT_TIPCAP_UIELEMENTENABLED;
+// {364215D9-75BC-11D7-A6EF-00065B84435C}
+EXTERN_C const GUID GUID_TFCAT_TIPCAP_COMLESS;
+// {13A016DF-560B-46CD-947A-4C3AF1E0E35D}
+EXTERN_C const GUID GUID_TFCAT_TIPCAP_IMMERSIVESUPPORT;
+// {13A016DF-560B-46CD-947A-4C3AF1E0E35E}  -- note: last byte differs
+EXTERN_C const GUID GUID_TFCAT_TIPCAP_SYSTRAYSUPPORT;
+
+// ITfTextInputProcessorEx — Windows 8+ interface
+// {6E4E2102-F9CD-433D-B496-303CE03A6507}
+EXTERN_C const GUID IID_ITfTextInputProcessorEx;
+
+DECLARE_INTERFACE_(ITfTextInputProcessorEx, ITfTextInputProcessor)
+{
+	STDMETHOD(ActivateEx)(ITfThreadMgr *pThreadMgr, TfClientId tfClientId, DWORD dwFlags) PURE;
+};
+
+// ActivateEx flags
+#ifndef TF_TMAE_SECUREMODE
+#define TF_TMAE_SECUREMODE  0x00000001
+#endif
+#ifndef TF_TMAE_COMLESS
+#define TF_TMAE_COMLESS     0x00000008
+#endif
+
+extern HINSTANCE g_hInst;
+extern LONG g_cRefDll;
+extern const WCHAR g_szServiceName[];
